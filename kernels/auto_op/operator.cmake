@@ -1,0 +1,21 @@
+he_register_operator(
+    NAME auto_op
+    HOST_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/auto_op.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/auto_op_v1.cpp
+    OPBUILD_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/auto_op.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/auto_op_v1.cpp
+    KERNEL_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/auto_op.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/auto_op_v1.cpp
+    KERNEL_FILES
+        auto_op=${CMAKE_CURRENT_LIST_DIR}/op_kernel/auto_op.cpp
+        auto_op_v1=${CMAKE_CURRENT_LIST_DIR}/op_kernel/auto_op_v1.cpp
+    KERNEL_INCLUDE_DIRS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel
+    TF_PLUGIN_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/framework/tf_plugin/tensorflow_auto_op_plugin.cc
+    FRAMEWORK_DIR
+        ${CMAKE_SOURCE_DIR}/framework/tf_plugin
+)

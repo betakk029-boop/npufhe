@@ -1,0 +1,21 @@
+he_register_operator(
+    NAME ip
+    HOST_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/ip.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/iP_v1.cpp
+    OPBUILD_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/ip.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/iP_v1.cpp
+    KERNEL_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/ip.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/ipv1.cpp
+    KERNEL_FILES
+        ip=${CMAKE_CURRENT_LIST_DIR}/op_kernel/ip.cpp
+        ipv1=${CMAKE_CURRENT_LIST_DIR}/op_kernel/ipv1.cpp
+    KERNEL_INCLUDE_DIRS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel
+    TF_PLUGIN_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/framework/tf_plugin/tensorflow_ip_plugin.cc
+    FRAMEWORK_DIR
+        ${CMAKE_SOURCE_DIR}/framework/tf_plugin
+)

@@ -1,0 +1,21 @@
+he_register_operator(
+    NAME bconv
+    HOST_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/b_conv.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/b_conv_v1.cpp
+    OPBUILD_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/b_conv.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/b_conv_v1.cpp
+    KERNEL_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/b_conv.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/b_conv_v1.cpp
+    KERNEL_FILES
+        b_conv=${CMAKE_CURRENT_LIST_DIR}/op_kernel/b_conv.cpp
+        b_conv_v1=${CMAKE_CURRENT_LIST_DIR}/op_kernel/b_conv_v1.cpp
+    KERNEL_INCLUDE_DIRS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel
+    TF_PLUGIN_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/framework/tf_plugin/tensorflow_b_conv_plugin.cc
+    FRAMEWORK_DIR
+        ${CMAKE_SOURCE_DIR}/framework/tf_plugin
+)

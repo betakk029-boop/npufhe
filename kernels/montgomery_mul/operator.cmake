@@ -1,0 +1,21 @@
+he_register_operator(
+    NAME montgomery_mul
+    HOST_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/montgomery_mul.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/montgomery_mul_v1.cpp
+    OPBUILD_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/montgomery_mul.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_host/montgomery_mul_v1.cpp
+    KERNEL_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/montgomery_mul.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel/montgomery_mul_v1.cpp
+    KERNEL_FILES
+        montgomery_mul=${CMAKE_CURRENT_LIST_DIR}/op_kernel/montgomery_mul.cpp
+        montgomery_mul_v1=${CMAKE_CURRENT_LIST_DIR}/op_kernel/montgomery_mul_v1.cpp
+    KERNEL_INCLUDE_DIRS
+        ${CMAKE_CURRENT_LIST_DIR}/op_kernel
+    TF_PLUGIN_SRCS
+        ${CMAKE_CURRENT_LIST_DIR}/framework/tf_plugin/tensorflow_montgomery_mul_plugin.cc
+    FRAMEWORK_DIR
+        ${CMAKE_SOURCE_DIR}/framework/tf_plugin
+)
